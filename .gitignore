@@ -1,0 +1,47 @@
+# Fichiers temporaires et de développement
+*.pyc
+__pycache__/
+*.lnk
+
+# Anciennes versions et tests
+images_20_dessin/
+images_google_test/
+images_imagen4/
+images_imagen4_v2/
+images_imagen4_v3/
+images_premium_EDUCATIVES/
+images_premium_SANS_TEXTE/
+images/
+
+# Fichiers PDF originaux et intermédiaires
+*.pdf
+
+# Fichiers VTT (sous-titres originaux)
+*.vtt
+
+# Anciennes versions HTML
+Le_Secret_de_la_Frequence_Enfants_Final.html
+Le_Secret_de_la_Frequence_Enfants_Images.html
+Le_Secret_de_la_Frequence_Enfants_Standalone.html
+Le_Secret_de_la_Frequence_Pour_Enfants.html
+Le_Secret_de_la_Frequence_PREMIUM_11-12ans.html
+Le_Secret_de_la_Frequence_PREMIUM_FINAL.html
+APERCU_*.html
+GALERIE_*.html
+
+# Scripts de génération (pas nécessaires pour le livre final)
+*.py
+
+# Fichiers de transcription
+transcription_*.txt
+
+# Documentation de développement
+ANALYSE_*.md
+DEMARRAGE_*.md
+DOCUMENT_*.md
+GUIDE_*.md
+INDEX_*.md
+INSTRUCTIONS_*.md
+README_IMAGES_*.md
+RESUME_*.md
+SOMMAIRE_*.md

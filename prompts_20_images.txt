@@ -1,0 +1,113 @@
+LES 20 PROMPTS POUR LE DOCUMENT "LE SECRET DE LA FRÉQUENCE MAGIQUE"
+====================================================================
+
+Dossier de destination: images_premium/
+Style: Photographie professionnelle, éclairage cinématique, couleurs naturelles chaudes
+Public cible: Enfants de 10-12 ans
+IMPORTANT: Aucun texte, aucune lettre, aucun chiffre dans les images
+
+====================================================================
+
+1. cover_hero.png
+-----------------
+A confident 11-year-old child standing on a grassy hilltop at golden hour sunset, arms raised joyfully toward the sky, beautiful purple and orange clouds behind, wind in hair, wearing casual jeans and t-shirt, full body visible, cinematic lighting, professional photograph, warm natural colors
+
+
+2. intro_luck.png
+-----------------
+Two 11-year-old children standing side by side in a sunny park with green trees, left child slouching with sad expression looking at ground in shadow, right child standing tall with bright smile in warm sunlight, visual contrast between pessimism and optimism, full bodies visible, professional photograph
+
+
+3. ch1_energy_atoms.png
+-----------------------
+Close-up of a curious child looking at their open palm with tiny glowing blue and purple particles floating above it like magical fireflies, soft bedroom lighting, expression of wonder and discovery, cinematic warm lighting, professional photograph
+
+
+4. ch1_guitar.png
+-----------------
+A beautiful wooden acoustic guitar on a table with colorful visible sound waves flowing from the strings in red orange and blue, warm cozy room with soft window light, musical magical atmosphere, artistic photograph
+
+
+5. ch1_frequency_comparison.png
+-------------------------------
+Split image of same child in two emotional states, left half shows child looking sad in cool blue grey tones, right half shows same child smiling happily in warm golden yellow tones, clear visual contrast, simple clean background, artistic photograph
+
+
+6. ch2_tv_channels.png
+----------------------
+A child standing in a dreamy cosmic space surrounded by floating glowing orbs of different colors like small planets, deep purple and blue starry background, child looking up in wonder, magical atmosphere, cinematic lighting
+
+
+7. ch2_remote_control.png
+-------------------------
+A peaceful child sitting cross-legged with eyes closed and both hands placed on heart, soft warm golden light glowing gently around them, serene meditation pose, simple clean background, peaceful atmosphere, professional photograph
+
+
+8. ch3_double_slit.png
+----------------------
+Artistic scientific visualization of a beam of white light passing through a glass prism and splitting into beautiful rainbow spectrum colors, elegant light refraction, dark blue background, physics experiment made beautiful, clean composition
+
+
+9. ch3_observer.png
+-------------------
+A curious child looking through a vintage brass magnifying glass, their focused eye visible through the lens appearing larger, soft natural side lighting, expression of concentration and curiosity, blurred warm background, professional portrait
+
+
+10. ch4_heart_energy.png
+------------------------
+A child standing peacefully outdoors at sunset with arms slightly open, soft warm golden and pink light rays radiating around them like a gentle aura, beautiful orange sky behind, serene peaceful moment, full body visible, cinematic photograph
+
+
+11. ch4_brain_radar.png
+-----------------------
+Artistic profile silhouette of a child head against a gradient purple to blue background, soft golden glowing particles and light dots floating around the head like stars orbiting, magical dreamy atmosphere, clean artistic composition
+
+
+12. ch4_lea_transformation.png
+------------------------------
+Triptych showing a girl growth journey in three panels, left panel shows shy uncertain girl with muted grey colors, center panel shows swirling colorful energy transformation, right panel shows confident smiling girl surrounded by warm golden light and friends, visual metamorphosis story
+
+
+13. ch5_morning_ritual.png
+--------------------------
+A child sitting peacefully on a white bed near a window with beautiful golden sunrise light streaming in, eyes closed with serene gentle smile, cozy bedroom with white sheets, peaceful morning meditation moment, warm soft lighting, professional photograph
+
+
+14. ch5_become_superhero.png
+----------------------------
+A child standing with eyes closed and peaceful expression, above them a soft glowing ethereal transparent version of themselves in confident heroic pose with subtle flowing cape made of light, connected by gentle light rays, dreamy purple starry background
+
+
+15. ch5_emotions_clouds.png
+---------------------------
+A child standing in a golden wheat field looking up at a dramatic sky filled with passing clouds of different colors, some clouds dark grey some bright orange pink and white, child calm and peaceful observing, beautiful sunset lighting, full body visible, cinematic photograph
+
+
+16. ch5_visualization.png
+-------------------------
+A child lying on soft grass at night looking up, above them a beautiful glowing golden translucent sphere floating like a dream bubble, starry night sky with purple and blue tones, magical peaceful scene, child has gentle smile, cinematic lighting
+
+
+17. ch6_seed_growing.png
+------------------------
+Beautiful nature scene showing three stages of plant growth side by side, small seed in dark soil on left, tiny green sprout emerging in middle, beautiful blooming sunflower on right, warm golden sunlight rays from above, garden setting, hope and patience metaphor, artistic photograph
+
+
+18. ch6_pizza_delivery.png
+--------------------------
+A happy relaxed child sitting comfortably on a couch by a window reading a book, warm cozy living room with soft evening golden light, content peaceful expression, comfortable home atmosphere, professional lifestyle photograph
+
+
+19. ch7_dopamine.png
+--------------------
+A joyful child sitting on green grass outdoors painting on a canvas, bright natural sunlight, genuine happy smile, colorful paints and brushes visible, creative artistic activity in nature, full body visible, cheerful atmosphere, professional photograph
+
+
+20. footer_hero.png
+-------------------
+A triumphant child standing on a mountain peak at sunrise with arms raised in victory pose, vast beautiful landscape with mountains and valleys below, dramatic golden and purple light rays spreading across the sky, inspiring achievement moment, silhouette against bright sky, cinematic photograph
+
+
+====================================================================
+FIN DES PROMPTS
+====================================================================
