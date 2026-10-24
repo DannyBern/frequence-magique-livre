@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Secret de la Fréquence Magique - Prévisualisation Premium</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #0F0F1A 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 1.8em;
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .subtitle {
+            color: #0891B2;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        .book-container {
+            perspective: 3000px;
+            margin: 10px auto;
+        }
+
+        #flipbook {
+            width: 700px;
+            height: 495px;
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.6),
+                0 0 50px rgba(99, 102, 241, 0.2);
+            border-radius: 5px;
+        }
+
+        #flipbook .page {
+            overflow: hidden;
+            border-radius: 3px;
+        }
+
+        #flipbook .page-wrapper {
+            width: 100%;
+            height: 100%;
+            padding: 18px 28px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* === FOND PREMIUM POUR LES PAGES === */
+        .premium-bg{
+            background: linear-gradient(145deg, #FDF8F3 0%, #F5EDE4 50%, #EDE4D8 100%);
+            position: relative;
+        }
+
+        .premium-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(190, 24, 93, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* === COUVERTURE === */
+        .cover-page {
+            background: linear-gradient(145deg, #0F0F1A 0%, #1a1a2e 40%, #16213e 100%) !important;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 70%, rgba(8, 145, 178, 0.15) 0%, transparent 40%);
+            animation: coverGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes coverGlow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .cover-page h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5em;
+            margin-bottom: 8px;
+            color: white;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-page .cover-subtitle {
+            color: #0891B2;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-page img {
+            max-width: 85%;
+            max-height: 50%;
+            border-radius: 12px;
+            margin: 8px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-page .author {
+            font-size: 0.7em;
+            opacity: 0.8;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-page .emoji-row {
+            font-size: 1.5em;
+            margin: 6px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === FOOTER PAGE === */
+        .footer-page {
+            background: linear-gradient(145deg, #0F0F1A 0%, #1a1a2e 100%) !important;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px !important;
+            position: relative;
+        }
+
+        .footer-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(8, 145, 178, 0.2) 0%, transparent 60%);
+        }
+
+        .footer-page h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #0891B2;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-page img {
+            max-width: 75%;
+            max-height: 40%;
+            border-radius: 12px;
+            margin: 10px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-page .big-emoji {
+            font-size: 2.5em;
+            margin: 8px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-page p {
+            position: relative;
+            z-index: 1;
+            font-size: 0.9em;
+        }
+
+        /* === PAGES DE CONTENU === */
+        .content-page {
+            font-size: 9pt;
+            line-height: 1.45;
+            color: #1E293B;
+        }
+
+        .content-page .page-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-page h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.15em;
+            color: #4338CA;
+            margin-bottom: 10px;
+            padding-right: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-page h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1em;
+            color: #BE185D;
+            margin: 8px 0 6px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-page h4 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.95em;
+            color: #4338CA;
+            margin: 6px 0;
+        }
+
+        .content-page p {
+            margin-bottom: 6px;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-page ul, .content-page ol {
+            margin: 4px 0 6px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-page li {
+            margin-bottom: 3px;
+        }
+
+        /* === IMAGES === */
+        .content-page img {
+            max-width: 90%;
+            max-height: 160px;
+            display: block;
+            margin: 6px auto;
+            border-radius: 10px;
+            box-shadow:
+                0 4px 20px rgba(0,0,0,0.10),
+                0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* === SYSTÈME DE TAILLES D'IMAGES OPTIMISÉES === */
+        /* Pour pages avec peu de texte - images plus grandes */
+        .img-xl img { max-height: 210px !important; }
+        .img-lg img { max-height: 190px !important; }
+        .img-md img { max-height: 175px !important; }
+        /* Défaut = 160px (pages standard) */
+        .img-sm img { max-height: 145px !important; }
+        .img-xs img { max-height: 130px !important; }
+
+        .chapter-number {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4338CA, #BE185D);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.9em;
+            box-shadow: 0 3px 15px rgba(67, 56, 202, 0.4);
+            z-index: 10;
+        }
+
+        /* === BOÎTES SPÉCIALES === */
+        .fun-fact, .example-box, .warning-box, .magic-box, .science-box, .story-box, .exercise {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin: 6px 0;
+            font-size: 8.5pt;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .fun-fact {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 4px solid #B45309;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            border-left: 4px solid #047857;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border-left: 4px solid #BE185D;
+        }
+
+        .magic-box {
+            background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+            border-left: 4px solid #0891B2;
+        }
+
+        .science-box {
+            background: linear-gradient(135deg, #EEF2FF 0%, #C7D2FE 100%);
+            border: 2px solid #4338CA;
+            border-radius: 10px;
+        }
+
+        .story-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #C2410C;
+            border-radius: 10px;
+        }
+
+        .exercise {
+            background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+            border: 2px dashed #4338CA;
+            border-radius: 10px;
+        }
+
+        /* === COMPARAISONS === */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .comparison-bad {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FCA5A5 100%);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 8pt;
+        }
+
+        .comparison-good {
+            background: linear-gradient(135deg, #D1FAE5 0%, #6EE7B7 100%);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 8pt;
+        }
+
+        .comparison h5 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .comparison-bad h5 { color: #DC2626; }
+        .comparison-good h5 { color: #059669; }
+
+        .comparison ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .comparison li {
+            padding: 2px 0;
+            font-size: 7.5pt;
+        }
+
+        /* === PROTOCOL STEPS === */
+        .protocol-step {
+            display: flex;
+            align-items: flex-start;
+            margin: 6px 0;
+            padding: 8px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+            border-radius: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #4338CA, #0891B2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.8em;
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+
+        .step-content h5 {
+            font-family: 'Fredoka One', cursive;
+            color: #4338CA;
+            font-size: 0.85em;
+            margin-bottom: 2px;
+        }
+
+        .step-content p {
+            font-size: 8pt;
+            margin: 0;
+        }
+
+        /* === BADGES === */
+        .level-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.75em;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .level-1 { background: linear-gradient(135deg, #047857, #10B981); }
+        .level-2 { background: linear-gradient(135deg, #C2410C, #F97316); }
+        .level-3 { background: linear-gradient(135deg, #BE185D, #EC4899); }
+
+        /* === LISTES === */
+        .emoji-list {
+            list-style: none;
+            margin: 6px 0;
+            padding: 0;
+        }
+
+        .emoji-list li {
+            padding: 3px 0 3px 25px;
+            position: relative;
+        }
+
+        .emoji-list li::before {
+            position: absolute;
+            left: 0;
+            font-size: 1em;
+        }
+
+        .emoji-list li:nth-child(1)::before { content: '⭐'; }
+        .emoji-list li:nth-child(2)::before { content: '🌟'; }
+        .emoji-list li:nth-child(3)::before { content: '💫'; }
+        .emoji-list li:nth-child(4)::before { content: '✨'; }
+        .emoji-list li:nth-child(5)::before { content: '🎯'; }
+
+        .highlight {
+            background: linear-gradient(135deg, #FCD34D, #FBBF24);
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        /* === TABLE DES MATIÈRES === */
+        .toc-page {
+            background: linear-gradient(145deg, #F8FAFC 0%, #EEF2FF 100%) !important;
+        }
+
+        .toc-page h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #4338CA;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 12px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            padding: 5px 6px;
+            font-size: 8.5pt;
+            background: rgba(255,255,255,0.7);
+            border-radius: 6px;
+        }
+
+        .toc-number {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #4338CA, #BE185D);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: 700;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        /* === NUMÉROS DE PAGE === */
+        .page-num {
+            position: absolute;
+            bottom: 8px;
+            font-size: 8pt;
+            color: #64748B;
+            font-weight: 600;
+            z-index: 100;
+        }
+
+        .page-num.left { left: 15px; }
+        .page-num.right { right: 15px; }
+
+        /* === PAGES SANS IMAGES - BOÎTES AGRANDIES === */
+        .page-no-img .fun-fact,
+        .page-no-img .magic-box,
+        .page-no-img .example-box,
+        .page-no-img .science-box,
+        .page-no-img .warning-box,
+        .page-no-img .story-box,
+        .page-no-img .exercise {
+            padding: 14px 16px;
+            margin: 12px 0;
+            font-size: 9.5pt;
+        }
+
+        .page-no-img .comparison {
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .page-no-img .comparison-bad,
+        .page-no-img .comparison-good {
+            padding: 12px;
+            font-size: 8.5pt;
+        }
+
+        .page-no-img::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Protection espace pour numéros de page */
+        .content-page .page-wrapper {
+            padding-bottom: 25px;
+        }
+
+/* === AMÉLIORATION TYPOGRAPHIQUE === */        /* Paragraphes plus aérés */        .content-page p {            margin-bottom: 10px;            letter-spacing: 0.01em;        }        /* Titres H3 avec plus d'espace */        .content-page h3 {            margin: 12px 0 8px 0;        }        /* Listes plus respirées */        .content-page li {            margin-bottom: 5px;            line-height: 1.5;        }
+        /* === CONTRÔLES === */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            align-items: center;
+        }
+
+        .controls button {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-prev, .btn-next {
+            background: linear-gradient(135deg, #4338CA, #6366F1);
+            color: white;
+            box-shadow: 0 5px 20px rgba(67, 56, 202, 0.4);
+        }
+
+        .btn-prev:hover, .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 56, 202, 0.5);
+        }
+
+        .page-indicator {
+            color: white;
+            font-size: 1em;
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 15px;
+        }
+
+        .info {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85em;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .format-badge {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(8, 145, 178, 0.2));
+            color: #0891B2;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 8px;
+            border: 1px solid rgba(8, 145, 178, 0.3);
+        }
+
+        /* Small text */
+        .small-text {
+            font-size: 8pt;
+        }
+
+        .tiny-text {
+            font-size: 7.5pt;
+        }
+
+        /* === AMÉLIORATION 1: Barre de progression === */
+        .progress-container {
+            width: 700px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin: 10px auto 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4338CA, #0891B2, #BE185D);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        /* === AMÉLIORATION 2: Bouton plein écran === */
+        .btn-fullscreen {
+            background: linear-gradient(135deg, #0891B2, #06B6D4) !important;
+            color: white;
+            box-shadow: 0 5px 20px rgba(8, 145, 178, 0.4);
+        }
+
+        .btn-fullscreen:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.5);
+        }
+
+        /* === AMÉLIORATION 3: Animation d'ouverture === */
+        @keyframes bookAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateY(-30deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0);
+            }
+        }
+
+        .book-container {
+            animation: bookAppear 1s ease-out;
+        }
+
+        /* === AMÉLIORATION 4: Effet brillant sur la couverture === */
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        .cover-page::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            animation: shine 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        /* === AMÉLIORATION 5: Indicateurs visuels de navigation === */
+        .nav-hint {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3em;
+            color: rgba(99, 102, 241, 0.15);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-hint.left { left: 20px; }
+        .nav-hint.right { right: 20px; }
+
+        /* Mode plein écran */
+        body.fullscreen-mode {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        body.fullscreen-mode h1,
+        body.fullscreen-mode .format-badge,
+        body.fullscreen-mode .subtitle {
+            display: none;
+        }
+
+        body.fullscreen-mode #flipbook {
+            width: 90vw !important;
+            height: calc(90vw * 0.707) !important;
+            max-height: 85vh;
+            max-width: calc(85vh / 0.707);
+        }
+
+        body.fullscreen-mode .progress-container {
+            width: 90vw;
+            max-width: calc(85vh / 0.707);
+        }
+
+        body.fullscreen-mode .nav-hint {
+            font-size: 4em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Indicateurs de navigation -->
+    <div class="nav-hint left">&#10094;</div>
+    <div class="nav-hint right">&#10095;</div>
+    <h1>📖 Prévisualisation Premium</h1>
+    <div class="format-badge">Format A5 (148 × 210 mm) - Contenu complet</div>
+    <p class="subtitle">Utilisez les flèches ← → ou cliquez sur les coins des pages</p>
+
+    <div class="book-container">
+        <div id="flipbook">
+
+            <!-- PAGE 1: Couverture -->
+            <div class="page cover-page">
+                <div class="emoji-row">🌟 ⚡ 🧠 ✨ 🎯</div>
+                <h2>Le Secret de la Fréquence Magique</h2>
+                <p class="cover-subtitle">Comment devenir un super-héros de ta propre vie!</p>
+                <img src="images_premium/cover_hero.png" alt="Couverture">
+                <p class="author">Inspiré de la vidéo de Mademoiselle High Value<br>Adapté pour les jeunes explorateurs de 10-12 ans</p>
+            </div>
+
+            <!-- PAGE 2: Table des matières -->
+            <div class="page toc-page">
+                <div class="page-wrapper">
+                    <h3>📚 Sommaire</h3>
+                    <div class="toc-grid">
+                        <div class="toc-item"><span class="toc-number">🌟</span>Bienvenue, jeune explorateur!</div>
+                        <div class="toc-item"><span class="toc-number">1</span>C'est quoi la fréquence?</div>
+                        <div class="toc-item"><span class="toc-number">2</span>Ta vie, c'est comme une télé!</div>
+                        <div class="toc-item"><span class="toc-number">3</span>La science qui prouve tout ça!</div>
+                        <div class="toc-item"><span class="toc-number">4</span>Pourquoi c'est important pour TOI?</div>
+                        <div class="toc-item"><span class="toc-number">5</span>Comment changer ta fréquence!</div>
+                        <div class="toc-item"><span class="toc-number">6</span>L'erreur que tout le monde fait!</div>
+                        <div class="toc-item"><span class="toc-number">7</span>Résumé de tes super-pouvoirs!</div>
+                    </div>
+                    <span class="page-num right">2</span>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Introduction - Partie 1 -->
+            <div class="page content-page premium-bg img-md">
+                <div class="page-wrapper">
+                    <div class="chapter-number">🌟</div>
+                    <h2>Bienvenue, jeune explorateur !</h2>
+                    <p>Est-ce que tu t'es déjà demandé pourquoi certaines personnes semblent avoir de la chance tout le temps ? Elles obtiennent ce qu'elles veulent, elles sont heureuses, et tout semble leur réussir facilement !</p>
+                    <img src="images_premium/intro_luck.png" alt="Introduction">
+                    <p>Pendant ce temps, d'autres personnes travaillent super dur mais n'arrivent pas à obtenir ce qu'elles veulent. C'est frustrant, non ?</p>
+                    <div class="fun-fact">
+                        <strong>💡 Devine quoi ?</strong> Ce n'est pas une question de chance ! C'est une question de <span class="highlight">fréquence</span>. Et dans ce livre, je vais t'expliquer ce secret incroyable !
+                    </div>
+                    <span class="page-num left">3</span>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Introduction - Partie 2 -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <p>Ce livre a été écrit à partir d'une vidéo créée par une dame qui s'appelle Juliette. Elle était très malade quand elle était plus jeune — elle avait même eu un cancer ! Les médecins ne savaient plus quoi faire pour l'aider.</p>
+                    <p>Mais Juliette a découvert quelque chose d'extraordinaire : en changeant sa « fréquence », son corps a commencé à guérir ! Depuis, elle aide des milliers de personnes à transformer leur vie.</p>
+                    <div class="magic-box">
+                        <strong>✨ Ce que tu vas apprendre :</strong>
+                        <ul class="emoji-list">
+                            <li>Ce qu'est une fréquence (c'est super cool !)</li>
+                            <li>Pourquoi c'est important pour ta vie</li>
+                            <li>Comment changer ta fréquence en 15 minutes par jour</li>
+                            <li>L'erreur que presque tout le monde fait (et comment l'éviter !)</li>
+                        </ul>
+                    </div>
+                    <span class="page-num right">4</span>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Chapitre 1 - Partie 1 -->
+            <div class="page content-page premium-bg img-md">
+                <div class="page-wrapper">
+                    <div class="chapter-number">1</div>
+                    <h2>C'est quoi la fréquence ?</h2>
+                    <h3>🌍 Tout est fait d'énergie !</h3>
+                    <p>Imagine que tu pouvais voir avec des yeux de super-héros, des yeux qui peuvent voir les choses vraiment, vraiment petites. Tu verrais quelque chose d'incroyable !</p>
+                    <p>Ton corps, ta chaise, ton téléphone, même l'air que tu respires... tout ça est fait de minuscules particules appelées <strong>atomes</strong>. Et ces atomes bougent tout le temps ! Ils ne s'arrêtent jamais !</p>
+                    <img src="images_premium/ch1_energy_atoms.png" alt="Atomes d'énergie">
+                    <div class="science-box">
+                        <h4>🔬 Le sais-tu ?</h4>
+                        <p>Ton corps est composé à <strong>99,99999 %</strong> de vide ! Le reste, ce sont des petites particules qui bougent super vite. En fait, tu n'es pas vraiment « solide » — tu es de l'<strong>énergie</strong> qui prend une forme !</p>
+                    </div>
+                    <span class="page-num left">5</span>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Chapitre 1 - Partie 2 -->
+            <div class="page content-page premium-bg">
+                <div class="page-wrapper">
+                    <h3>🎸 L'exemple de la guitare</h3>
+                    <p>Tu connais une guitare ? Quand tu pinces une corde, elle vibre (elle bouge très vite de gauche à droite). Cette vibration crée un son !</p>
+                    <img src="images_premium/ch1_guitar.png" alt="Guitare">
+                    <div class="example-box">
+                        <strong>🎯 Regarde bien :</strong>
+                        <ul>
+                            <li>Si la corde vibre <strong>lentement</strong> → son grave (comme un grognement de lion : GRRRR)</li>
+                            <li>Si la corde vibre <strong>rapidement</strong> → son aigu (comme un petit oiseau : cui-cui !)</li>
+                        </ul>
+                        <p>C'est la même corde, mais elle fait des sons différents selon la <strong>vitesse</strong> de sa vibration !</p>
+                    </div>
+                    <p>Cette vitesse de vibration, on l'appelle la <strong>FRÉQUENCE</strong> !</p>
+                    <span class="page-num right">6</span>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Chapitre 1 - Partie 3 -->
+            <div class="page content-page premium-bg img-xl">
+                <div class="page-wrapper">
+                    <h3>📻 Toi aussi, tu as une fréquence !</h3>
+                    <p>Puisque tu es fait d'énergie qui bouge, toi aussi tu « vibres » ! Et comme la corde de guitare, tu peux vibrer lentement (fréquence basse) ou rapidement (fréquence haute).</p>
+                    <img src="images_premium/ch1_frequency_comparison.png" alt="Comparaison des fréquences">
+                    <p>Ta fréquence dépend de trois choses :</p>
+                    <ul class="emoji-list">
+                        <li>Tes <strong>émotions</strong> (ce que tu ressens)</li>
+                        <li>Tes <strong>pensées</strong> (ce que tu penses)</li>
+                        <li>Ton <strong>énergie</strong> (comment tu te sens dans ton corps)</li>
+                    </ul>
+                    <span class="page-num left">7</span>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Chapitre 1 - Comparaison -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <h3>Les deux types de fréquence</h3>
+                    <div class="comparison">
+                        <div class="comparison-bad">
+                            <h5>😔 Fréquence BASSE</h5>
+                            <ul>
+                                <li>Tu as peur</li>
+                                <li>Tu es en colère</li>
+                                <li>Tu es triste</li>
+                                <li>Tu te sens lourd et fatigué</li>
+                                <li>Tout semble difficile</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-good">
+                            <h5>😄 Fréquence HAUTE</h5>
+                            <ul>
+                                <li>Tu es joyeux</li>
+                                <li>Tu es reconnaissant</li>
+                                <li>Tu te sens aimé</li>
+                                <li>Tu te sens léger et plein d'énergie</li>
+                                <li>Tout semble facile</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="page-num right">8</span>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Chapitre 2 - Partie 1 -->
+            <div class="page content-page premium-bg img-md">
+                <div class="page-wrapper">
+                    <div class="chapter-number">2</div>
+                    <h2>Ta vie, c'est comme une télé !</h2>
+                    <p>Imagine que ta vie est comme une télévision avec <strong>des milliers de chaînes</strong>. Chaque chaîne montre une version différente de ta vie !</p>
+                    <img src="images_premium/ch2_tv_channels.png" alt="Chaînes TV">
+                    <div class="magic-box">
+                        <strong>✨ Par exemple :</strong>
+                        <ul>
+                            <li><strong>Chaîne 1 :</strong> Toi avec des problèmes, pas content</li>
+                            <li><strong>Chaîne 47 :</strong> Toi en super forme, souriant, avec plein d'amis</li>
+                            <li><strong>Chaîne 53 :</strong> Toi qui réussis tout ce que tu entreprends</li>
+                            <li><strong>Chaîne 800 :</strong> Toi qui es fatigué et triste</li>
+                        </ul>
+                    </div>
+                    <p>La question magique, c'est : <strong>sur quelle chaîne veux-tu regarder ?</strong></p>
+                    <span class="page-num left">9</span>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Chapitre 2 - Partie 2 -->
+            <div class="page content-page premium-bg img-sm">
+                <div class="page-wrapper">
+                    <h3>🎮 Ta télécommande secrète</h3>
+                    <p>Et devine quoi ? <strong>Ta fréquence, c'est ta télécommande !</strong></p>
+                    <img src="images_premium/ch2_remote_control.png" alt="Télécommande">
+                    <div class="example-box">
+                        <strong>🎯 Voici comment ça marche :</strong>
+                        <ul>
+                            <li>Quand tu es sur une <strong>fréquence basse</strong> (peur, colère, tristesse), ta télécommande te met sur des chaînes tristes</li>
+                            <li>Quand tu es sur une <strong>fréquence haute</strong> (joie, amour, gratitude), ta télécommande te met sur des chaînes joyeuses !</li>
+                        </ul>
+                    </div>
+                    <p>Tu ne crées pas une nouvelle chaîne — toutes les chaînes existent déjà ! Tu choisis simplement sur laquelle tu veux être en changeant ta fréquence.</p>
+                    <div class="fun-fact">
+                        <strong>💡 C'est pour ça que certaines personnes ont « de la chance » !</strong> Elles ne sont pas plus chanceuses que toi. Elles ont juste appris à utiliser leur télécommande pour aller sur les bonnes chaînes !
+                    </div>
+                    <span class="page-num right">10</span>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Chapitre 3 - Partie 1 -->
+            <div class="page content-page premium-bg img-sm">
+                <div class="page-wrapper">
+                    <div class="chapter-number">3</div>
+                    <h2>La science qui prouve tout ça !</h2>
+                    <p>Tu te demandes peut-être : « Est-ce que c'est vraiment vrai ? » Eh bien, il y a une expérience scientifique super célèbre qui montre quelque chose d'incroyable !</p>
+                    <h3>🔬 L'expérience des deux fentes</h3>
+                    <p>Il y a très longtemps (en 1801 !), un scientifique nommé Thomas Young a fait une expérience fascinante. Il a envoyé de la lumière à travers un mur avec deux petites fentes.</p>
+                    <img src="images_premium/ch3_double_slit.png" alt="Expérience double fente">
+                    <div class="science-box">
+                        <h4>🔬 Ce qui s'est passé :</h4>
+                        <p><strong>Sans personne qui regarde :</strong> La lumière se comportait comme une vague d'eau, passant par les DEUX fentes en même temps ! Comme si elle était à deux endroits à la fois !</p>
+                        <p><strong>Quand quelqu'un regardait :</strong> La lumière se comportait différemment ! Elle passait par UNE SEULE fente, comme une balle.</p>
+                    </div>
+                    <span class="page-num left">11</span>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Chapitre 3 - Partie 2 -->
+            <div class="page content-page premium-bg img-sm">
+                <div class="page-wrapper">
+                    <img src="images_premium/ch3_observer.png" alt="L'observateur">
+                    <div class="fun-fact">
+                        <strong>💡 Le secret incroyable :</strong> Le simple fait de REGARDER change ce qui se passe ! L'observateur (la personne qui regarde) influence la réalité !
+                    </div>
+                    <p>Et toi, tu es un observateur de ta propre vie ! Ça veut dire que la façon dont tu « regardes » ta vie (avec joie ou avec tristesse) peut changer ce qui t'arrive !</p>
+                    <div class="story-box">
+                        <h4>📖 L'histoire de Juliette</h4>
+                        <p>Juliette était très malade. Elle avait peur tout le temps. Sa fréquence était très basse parce qu'elle pensait toujours à sa maladie et à ses problèmes.</p>
+                        <p>Quand elle a appris à changer sa fréquence vers la joie et la gratitude, quelque chose de magique s'est passé : son corps a commencé à guérir ! Les médecins étaient super surpris !</p>
+                        <p>Ce n'était pas de la magie — c'était juste qu'elle avait changé sa façon d'« observer » sa vie.</p>
+                    </div>
+                    <span class="page-num right">12</span>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Chapitre 4 - Partie 1 -->
+            <div class="page content-page premium-bg img-xs">
+                <div class="page-wrapper">
+                    <div class="chapter-number">4</div>
+                    <h2>Pourquoi c'est important pour TOI ?</h2>
+                    <p>Ta fréquence influence trois grandes parties de ta vie :</p>
+                    <h3>💪 1. Ta santé</h3>
+                    <p>Ton corps a un super-ordinateur à l'intérieur : ton <strong>cœur</strong> ! Et ton cœur émet une sorte d'énergie invisible (comme les ondes Wi-Fi !) qui est <strong>5 000 fois</strong> plus puissante que celle de ton cerveau !</p>
+                    <img src="images_premium/ch4_heart_energy.png" alt="Énergie du cœur">
+                    <div class="example-box">
+                        <strong>🎯 Ce qui se passe dans ton corps :</strong>
+                        <ul>
+                            <li>Quand tu ressens de la <strong>joie et de la gratitude</strong> → ton cœur envoie des ondes harmonieuses → ton corps est en bonne santé</li>
+                            <li>Quand tu ressens de la <strong>peur et de la colère</strong> → ton cœur envoie des ondes désordonnées → ton corps est fatigué et peut tomber malade</li>
+                        </ul>
+                    </div>
+                    <span class="page-num left">13</span>
+                </div>
+            </div>
+
+            <!-- PAGE 14: Chapitre 4 - Partie 2 -->
+            <div class="page content-page premium-bg img-sm">
+                <div class="page-wrapper">
+                    <div class="science-box">
+                        <h4>🔬 C'est de la vraie science !</h4>
+                        <p>Des scientifiques ont découvert que tes émotions peuvent même changer comment tes <strong>gènes</strong> fonctionnent ! Quand tu es souvent stressé, ton corps active des « gènes de maladie ». Mais quand tu ressens souvent de la gratitude, ton corps active des « gènes de guérison » !</p>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ Important :</strong> Même si changer ta fréquence peut t'aider à te sentir mieux, si tu es malade, tu dois <strong>toujours écouter ton médecin</strong> et prendre tes médicaments ! La fréquence, c'est un bonus, pas un remplacement !
+                    </div>
+                    <h3>🍀 2. Ta « chance » (Les 3 super-pouvoirs cachés)</h3>
+                    <p>Tu sais les gens qui semblent avoir de la chance ? En fait, leur fréquence haute leur donne <strong>3 super-pouvoirs</strong> :</p>
+                    <img src="images_premium/ch4_brain_radar.png" alt="Radar cérébral">
+                    <span class="page-num right">14</span>
+                </div>
+            </div>
+
+            <!-- PAGE 15: Chapitre 4 - Les 3 super-pouvoirs -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <div class="magic-box">
+                        <strong>✨ Super-pouvoir #1 : Le Radar Magique (RAS)</strong>
+                        <p class="small-text">Dans ton cerveau, il y a un petit radar appelé le <strong>RAS</strong> (Système d'Activation Réticulaire). Ce radar décide ce que tu remarques et ce que tu ignores !</p>
+                        <ul class="tiny-text">
+                            <li>Fréquence basse → ton radar cherche les problèmes → tu ne vois pas les bonnes choses</li>
+                            <li>Fréquence haute → ton radar cherche les opportunités → tu vois plein de chances !</li>
+                        </ul>
+                    </div>
+                    <div class="example-box">
+                        <strong>🎯 Super-pouvoir #2 : L'Énergie Invisible</strong>
+                        <p class="small-text">Les gens <strong>ressentent</strong> ton énergie avant même que tu parles ! C'est comme une odeur invisible.</p>
+                        <ul class="tiny-text">
+                            <li>Fréquence basse → les gens se sentent mal à l'aise près de toi</li>
+                            <li>Fréquence haute → les gens veulent être ton ami et t'aider !</li>
+                        </ul>
+                    </div>
+                    <div class="fun-fact">
+                        <strong>💡 Super-pouvoir #3 : Les Synchronicités</strong>
+                        <p class="small-text">Ce sont des « coïncidences magiques » ! Quand ta fréquence est haute, des choses inattendues arrivent : tu rencontres la bonne personne au bon moment, tu trouves exactement ce dont tu as besoin, des opportunités apparaissent « par hasard » !</p>
+                    </div>
+                    <span class="page-num left">15</span>
+                </div>
+            </div>
+
+            <!-- PAGE 16: Chapitre 4 - Histoire de Léa -->
+            <div class="page content-page premium-bg img-xs">
+                <div class="page-wrapper">
+                    <h3>📚 L'histoire de Léa (inspirée d'une histoire vraie)</h3>
+                    <img src="images_premium/ch4_lea_transformation.png" alt="Transformation de Léa">
+                    <div class="story-box">
+                        <h4>📖 Léa et sa transformation</h4>
+                        <p class="small-text">Léa avait 10 ans et elle pensait toujours : « Je ne suis pas assez bien, les autres sont meilleurs que moi, je n'ai jamais de chance. »</p>
+                        <p class="small-text">Pendant 2 ans, rien ne changeait dans sa vie. Elle n'avait pas beaucoup d'amis et elle avait du mal à l'école.</p>
+                        <p class="small-text">Un jour, Léa a décidé de changer sa fréquence. Chaque matin pendant 15 minutes, elle pensait à 3 choses pour lesquelles elle était reconnaissante et elle imaginait être la meilleure version d'elle-même.</p>
+                        <p class="small-text"><strong>Ce qui s'est passé ensuite :</strong></p>
+                        <ul class="tiny-text">
+                            <li><strong>Semaine 2 :</strong> Une nouvelle élève arrive dans sa classe et devient sa meilleure amie !</li>
+                            <li><strong>Semaine 3 :</strong> Son professeur lui propose de participer à un concours !</li>
+                            <li><strong>Semaine 4 :</strong> Elle rencontre un mentor lors d'une sortie scolaire !</li>
+                        </ul>
+                        <p class="tiny-text">Léa n'a pas travaillé plus dur — elle a juste changé sa fréquence, et les opportunités qui existaient déjà sont apparues !</p>
+                    </div>
+                    <span class="page-num right">16</span>
+                </div>
+            </div>
+
+            <!-- PAGE 17: Chapitre 4 - Tes rêves -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <h3>🎯 3. Tes rêves</h3>
+                    <p>Tu veux devenir champion de foot ? Avoir plein d'amis ? Être super bon à l'école ? Ta fréquence est comme un aimant !</p>
+                    <div class="comparison">
+                        <div class="comparison-bad">
+                            <h5>😟 Si tu penses :</h5>
+                            <ul>
+                                <li>« Je n'y arriverai jamais... »</li>
+                                <li>« C'est trop dur... »</li>
+                                <li>« Les autres sont meilleurs... »</li>
+                            </ul>
+                            <p class="tiny-text">→ Tu attires des situations difficiles</p>
+                        </div>
+                        <div class="comparison-good">
+                            <h5>😊 Si tu penses :</h5>
+                            <ul>
+                                <li>« Je peux y arriver ! »</li>
+                                <li>« J'apprends chaque jour ! »</li>
+                                <li>« Je suis capable ! »</li>
+                            </ul>
+                            <p class="tiny-text">→ Tu attires des situations positives</p>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ Attention — Le piège du temps !</strong>
+                        <p class="small-text">Chaque jour où tu restes dans une fréquence basse, c'est un jour où tu rates des opportunités ! Si tu ne changes rien, dans 6 mois tu seras exactement au même endroit. Mais si tu commences maintenant, dans 6 mois ta vie peut être complètement différente !</p>
+                    </div>
+                    <span class="page-num left">17</span>
+                </div>
+            </div>
+
+            <!-- PAGE 18: Chapitre 5 - Intro -->
+            <div class="page content-page premium-bg">
+                <div class="page-wrapper">
+                    <div class="chapter-number">5</div>
+                    <h2>Comment changer ta fréquence en 15 minutes !</h2>
+                    <p>Voici les <strong>3 super-pouvoirs</strong> pour augmenter ta fréquence. C'est comme un jeu vidéo avec 3 niveaux !</p>
+                    <h3><span class="level-badge level-1">NIVEAU 1</span> Le Rituel du Matin</h3>
+                    <p>Chaque matin, AVANT de toucher ton téléphone ou ta tablette, fais cet exercice de 15 minutes :</p>
+                    <img src="images_premium/ch5_morning_ritual.png" alt="Rituel du matin">
+                    <span class="page-num right">18</span>
+                </div>
+            </div>
+
+            <!-- PAGE 19: Chapitre 5 - Exercice Niveau 1 -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <div class="exercise">
+                        <h4>🎮 Exercice du Super-Héros Matinal</h4>
+                        <div class="protocol-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Minutes 1 à 5 : La Gratitude</h5>
+                                <p>Ferme les yeux et pense à <strong>3 choses</strong> pour lesquelles tu es content. Ça peut être simple : ton lit confortable, ton petit-déjeuner préféré, ton meilleur ami... <strong>Ressens</strong> vraiment cette joie dans ton cœur !</p>
+                            </div>
+                        </div>
+                        <div class="protocol-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Minutes 6 à 12 : Deviens ton Super-Héros</h5>
+                                <p>Imagine que tu ES DÉJÀ la meilleure version de toi-même. Comment tu marches ? Comment tu respires ? Comment tu te sens ? <strong>Fais semblant</strong> que c'est déjà vrai ! Ton cerveau ne fait pas la différence entre ce que tu imagines et ce qui est réel !</p>
+                            </div>
+                        </div>
+                        <div class="protocol-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Minutes 13 à 15 : L'Ancrage</h5>
+                                <p>Ouvre les yeux doucement et garde cette sensation de super-héros toute la journée !</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="page-num left">19</span>
+                </div>
+            </div>
+
+            <!-- PAGE 20: Chapitre 5 - Image super-héros + explication -->
+            <div class="page content-page premium-bg">
+                <div class="page-wrapper">
+                    <img src="images_premium/ch5_become_superhero.png" alt="Devenir super-héros">
+                    <div class="fun-fact">
+                        <strong>💡 Pourquoi ça marche ?</strong> Ton cerveau ne fait pas la différence entre ce que tu imagines vraiment fort et ce qui est réel ! Quand tu imagines être heureux et fort, ton corps réagit comme si c'était vrai !
+                    </div>
+                    <h3><span class="level-badge level-2">NIVEAU 2</span> L'Observateur Malin</h3>
+                    <p>Le matin, tu as programmé ta fréquence haute. Super ! Mais le problème, c'est qu'à 11 h, tu peux déjà être « recontaminé » par ton ancienne fréquence. Une dispute avec un ami, un mauvais résultat, quelqu'un qui t'embête... et paf ! Ta fréquence redescend.</p>
+                    <p>Le Niveau 2 t'apprend à <strong>garder ta fréquence haute toute la journée</strong>, même quand des choses difficiles arrivent !</p>
+                    <span class="page-num right">20</span>
+                </div>
+            </div>
+
+            <!-- PAGE 21: Chapitre 5 - Niveau 2 suite -->
+            <div class="page content-page premium-bg img-xs">
+                <div class="page-wrapper">
+                    <img src="images_premium/ch5_emotions_clouds.png" alt="Émotions comme nuages">
+                    <div class="exercise">
+                        <h4>🎮 Le Truc de l'Observateur</h4>
+                        <p class="small-text">Quand tu te sens mal, au lieu de dire :</p>
+                        <p class="small-text">❌ <em>« Je suis en colère »</em> ou <em>« Je suis triste »</em></p>
+                        <p class="small-text">Dis plutôt :</p>
+                        <p class="small-text">✅ <em>« Il y a de la colère en moi »</em> ou <em>« Je remarque de la tristesse »</em></p>
+                        <p class="tiny-text"><strong>C'est quoi la différence ?</strong></p>
+                        <ul class="tiny-text">
+                            <li>« Je SUIS en colère » = tu DEVIENS la colère (pas bien !)</li>
+                            <li>« Il y a de la colère » = tu REGARDES la colère, comme un nuage qui passe (super !)</li>
+                        </ul>
+                    </div>
+                    <div class="example-box">
+                        <strong>🎯 Imagine :</strong> Les émotions sont comme des nuages dans le ciel. Toi, tu es le ciel ! Les nuages passent, mais le ciel reste toujours là, calme et grand. Tu n'es pas les nuages — tu es le ciel qui les regarde passer.
+                    </div>
+                    <span class="page-num left">21</span>
+                </div>
+            </div>
+
+            <!-- PAGE 22: Chapitre 5 - Recalibrage -->
+            <div class="page content-page premium-bg img-xs">
+                <div class="page-wrapper">
+                    <div class="magic-box">
+                        <strong>🔄 Le Recalibrage Express (toutes les 2-3 heures)</strong>
+                        <p class="small-text">Pendant la journée, prends <strong>30 secondes</strong> toutes les 2-3 heures pour te « recalibrer » :</p>
+                        <ol class="tiny-text">
+                            <li>Ferme les yeux 5 secondes</li>
+                            <li>Prends une grande respiration</li>
+                            <li>Demande-toi : « Comment je me sens là maintenant ? »</li>
+                            <li>Si tu sens des émotions négatives, dis : « Je vois que tu es là » (sans devenir cette émotion)</li>
+                            <li>Pense à une chose pour laquelle tu es reconnaissant</li>
+                            <li>Continue ta journée !</li>
+                        </ol>
+                        <p class="tiny-text">Plus tu fais ça, plus tu deviens <strong>conscient</strong> de tes émotions et plus tu arrives à rester sur une fréquence haute !</p>
+                    </div>
+                    <h3><span class="level-badge level-3">NIVEAU 3</span> Le Sélecteur de Rêves</h3>
+                    <p>Ce niveau est pour quand tu veux quelque chose de précis (une bonne note, gagner un match, te faire un nouvel ami, etc.).</p>
+                    <img src="images_premium/ch5_visualization.png" alt="Visualisation">
+                    <span class="page-num right">22</span>
+                </div>
+            </div>
+
+            <!-- PAGE 23: Chapitre 5 - Histoire conférence + exercice -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <div class="story-box">
+                        <h4>📖 L'histoire de la conférence de Juliette</h4>
+                        <p class="small-text">Juliette voulait faire une conférence devant beaucoup de personnes. Au lieu de se dire « J'espère que ça va arriver un jour... », elle a fait quelque chose de différent :</p>
+                        <p class="small-text">Elle s'est assise, a fermé les yeux, et a imaginé qu'elle était <strong>DÉJÀ</strong> sur scène en train de faire cette conférence. Elle ressentait la joie, la satisfaction, la gratitude... comme si c'était réel !</p>
+                        <p class="small-text"><strong>Le lendemain</strong>, elle a reçu une opportunité pour faire exactement cette conférence !</p>
+                    </div>
+                    <div class="exercise">
+                        <h4>🎮 La Visualisation Magique (20 minutes le soir)</h4>
+                        <ol class="small-text">
+                            <li><strong>Choisis UN rêve précis</strong> (pas 10, juste 1 !)</li>
+                            <li><strong>Ferme les yeux</strong> et imagine que c'est DÉJÀ arrivé ou que tu es EN TRAIN de le vivre</li>
+                            <li><strong>Ressens la joie</strong> comme si c'était réel MAINTENANT</li>
+                            <li><strong>Sois CERTAIN</strong> que ça va arriver (c'est le plus important !)</li>
+                        </ol>
+                        <p class="tiny-text">Fais ça pendant <strong>7 jours minimum</strong>, chaque soir !</p>
+                    </div>
+                    <span class="page-num left">23</span>
+                </div>
+            </div>
+
+            <!-- PAGE 24: Chapitre 5 - Secret de la certitude -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <div class="science-box">
+                        <h4>🔬 Le Secret de la CERTITUDE</h4>
+                        <p>Juliette insiste beaucoup sur ce point : ce n'est pas obligatoire d'avoir des émotions super fortes. Ce qui compte vraiment, c'est la <strong>CERTITUDE</strong> !</p>
+                        <p>Quand tu visualises, tu dois être <strong>sûr à 100 %</strong> que ça va arriver. Pas « j'espère », pas « peut-être »... mais « C'EST SÛR, c'est fait ! »</p>
+                        <p>Cette certitude, c'est le « code secret » pour que ta visualisation fonctionne vraiment !</p>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ Attention !</strong> Ne dis pas « Je VEUX ça » (ça veut dire que tu ne l'as pas = fréquence basse). Dis « J'AI ça » ou « C'est fait ! » (fréquence haute !).
+                    </div>
+                    <div class="fun-fact">
+                        <strong>💡 Comment combiner les 3 niveaux :</strong>
+                        <ul class="small-text">
+                            <li><strong>Le matin :</strong> Niveau 1 (15 minutes de gratitude + incarnation)</li>
+                            <li><strong>Pendant la journée :</strong> Niveau 2 (observer tes émotions + recalibrage toutes les 2-3 h)</li>
+                            <li><strong>Le soir :</strong> Niveau 3 (20 minutes de visualisation de ton rêve)</li>
+                        </ul>
+                        <p class="small-text">Les 3 niveaux ensemble = SUPER PUISSANCE ! 💪</p>
+                    </div>
+                    <span class="page-num right">24</span>
+                </div>
+            </div>
+
+            <!-- PAGE 25: Chapitre 6 - Partie 1 -->
+            <div class="page content-page premium-bg">
+                <div class="page-wrapper">
+                    <div class="chapter-number">6</div>
+                    <h2>L'erreur que tout le monde fait ! ⚠️</h2>
+                    <p>C'est la partie <strong>LA PLUS IMPORTANTE</strong> de tout ce livre ! Si tu fais cette erreur, tout le reste ne servira à rien !</p>
+                    <h3>🚫 L'erreur fatale : Vérifier tout le temps !</h3>
+                    <p>Après avoir fait tes exercices, tu as peut-être envie de vérifier si « ça marche ». Tu regardes partout si ton rêve est arrivé...</p>
+                    <div class="warning-box">
+                        <strong>⚠️ STOP ! C'est la pire chose à faire !</strong>
+                        <p>Quand tu vérifies tout le temps, tu dis en fait : « Ce n'est pas encore là... Ça ne marche pas... » Et devine quoi ? Tu te mets sur une fréquence de MANQUE !</p>
+                    </div>
+                    <img src="images_premium/ch6_seed_growing.png" alt="Graine qui pousse">
+                    <span class="page-num left">25</span>
+                </div>
+            </div>
+
+            <!-- PAGE 26: Chapitre 6 - Partie 2 -->
+            <div class="page content-page premium-bg img-xs">
+                <div class="page-wrapper">
+                    <div class="example-box">
+                        <strong>🎯 C'est comme planter une graine :</strong>
+                        <p>Imagine que tu plantes une graine de tournesol. Si tu creuses la terre TOUS LES JOURS pour voir si elle pousse... tu vas la tuer ! La graine a besoin de temps et de confiance pour grandir.</p>
+                        <p>Tes rêves, c'est pareil ! Plante-les avec ta visualisation, arrose-les avec ta gratitude, et <strong>fais confiance</strong> !</p>
+                    </div>
+                    <h3>✅ Ce qu'il faut faire à la place :</h3>
+                    <div class="magic-box">
+                        <strong>✨ La règle d'or :</strong>
+                        <ol class="small-text">
+                            <li>Fais tes exercices de fréquence chaque jour</li>
+                            <li>Garde ta joie et ta gratitude</li>
+                            <li>Ne vérifie PAS si « ça marche »</li>
+                            <li>Fais confiance — ça arrive au bon moment !</li>
+                        </ol>
+                    </div>
+                    <img src="images_premium/ch6_pizza_delivery.png" alt="Livraison pizza">
+                    <p class="small-text">C'est comme commander une pizza : après avoir passé ta commande, tu ne rappelles pas 50 fois pour demander « Elle arrive quand ?! » Tu fais confiance que le livreur va arriver !</p>
+                    <span class="page-num right">26</span>
+                </div>
+            </div>
+
+            <!-- PAGE 27: Chapitre 7 - Partie 1 -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <div class="chapter-number">7</div>
+                    <h2>Résumé de tes super-pouvoirs !</h2>
+                    <p>Bravo, jeune explorateur ! Tu connais maintenant des secrets que beaucoup d'adultes ne connaissent pas !</p>
+                    <div class="magic-box">
+                        <strong>✨ Ce que tu as appris :</strong>
+                        <ul class="emoji-list">
+                            <li><strong>Tout est énergie</strong> — même toi !</li>
+                            <li><strong>Ta fréquence</strong> est comme une télécommande qui choisit ta « chaîne de vie »</li>
+                            <li><strong>Tu peux changer ta fréquence</strong> en 15 minutes par jour</li>
+                            <li><strong>Ne vérifie pas</strong> tout le temps — fais confiance !</li>
+                        </ul>
+                    </div>
+                    <h3>🎯 Ton plan d'action :</h3>
+                    <div class="exercise">
+                        <h4>🎮 Commence dès demain matin !</h4>
+                        <ol class="small-text">
+                            <li><strong>Au réveil :</strong> 15 minutes de gratitude + visualisation (Niveau 1)</li>
+                            <li><strong>Dans la journée :</strong> Observe tes émotions + recalibrage toutes les 2-3 h (Niveau 2)</li>
+                            <li><strong>Le soir :</strong> 20 minutes de visualisation de ton rêve avec CERTITUDE (Niveau 3)</li>
+                            <li><strong>Toujours :</strong> Ne vérifie pas ! Fais confiance !</li>
+                        </ol>
+                    </div>
+                    <span class="page-num left">27</span>
+                </div>
+            </div>
+
+            <!-- PAGE 28: Chapitre 7 - Dopamine -->
+            <div class="page content-page premium-bg">
+                <div class="page-wrapper">
+                    <h3>🧠 Le bonus secret : Ta Dopamine !</h3>
+                    <img src="images_premium/ch7_dopamine.png" alt="Dopamine">
+                    <div class="science-box">
+                        <h4>🔬 C'est quoi la dopamine ?</h4>
+                        <p>La <strong>dopamine</strong>, c'est une substance chimique dans ton cerveau qui te fait sentir bien et motivé. C'est comme le « carburant » de ta bonne humeur !</p>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ Le lien caché :</strong>
+                        <p class="small-text">Ta fréquence et ta dopamine sont <strong>connectées</strong> ! Si ta dopamine est déséquilibrée (par exemple, si tu passes trop de temps sur les écrans, les jeux vidéo, ou si tu manges trop de sucre), tu auras du mal à garder une fréquence haute.</p>
+                        <p class="small-text">C'est comme essayer de conduire une voiture sans essence — ça ne marche pas !</p>
+                    </div>
+                    <span class="page-num right">28</span>
+                </div>
+            </div>
+
+            <!-- PAGE 29: Chapitre 7 - Conseils dopamine + conclusion -->
+            <div class="page content-page premium-bg page-no-img">
+                <div class="page-wrapper">
+                    <div class="fun-fact">
+                        <strong>💡 Pour garder ta dopamine équilibrée :</strong>
+                        <ul class="small-text">
+                            <li>Limite le temps d'écran (télé, téléphone, jeux vidéo)</li>
+                            <li>Bouge ton corps (sport, jouer dehors)</li>
+                            <li>Dors suffisamment</li>
+                            <li>Mange des choses saines</li>
+                            <li>Fais des activités qui demandent un peu d'effort (pas juste des choses faciles !)</li>
+                        </ul>
+                    </div>
+                    <p>Rappelle-toi : tu n'es pas victime de ce qui t'arrive. Tu es le <strong>super-héros</strong> qui choisit sa réalité avec sa télécommande magique : ta <strong>fréquence</strong> !</p>
+                    <div class="magic-box">
+                        <strong>✨ La phrase à retenir :</strong>
+                        <p style="font-size: 1.1em; text-align: center; margin: 10px 0;">
+                            🌟 <em>« Tu es l'observateur de ta vie. Change ta fréquence, change ta chaîne ! »</em> 🌟
+                        </p>
+                    </div>
+                    <span class="page-num left">29</span>
+                </div>
+            </div>
+
+            <!-- PAGE 30: Footer -->
+            <div class="page footer-page">
+                <img src="images_premium/footer_hero.png" alt="Héros final">
+                <h3>Tu es l'observateur de ta vie !</h3>
+                <p>Change ta fréquence, change ta vie !</p>
+                <p>🎮 Utilise ta télécommande avec sagesse 📺</p>
+                <div class="big-emoji">🚀</div>
+                <p style="font-size: 0.7em; opacity: 0.7;">
+                    Adapté de la vidéo « Comment Créer Une Fréquence SI FORTE Qu'elle Transcende La Réalité »<br>
+                    par Mademoiselle High Value<br>
+                    Version pour jeunes explorateurs — 2025
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar" style="width: 3.33%;"></div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-prev" onclick="$('#flipbook').turn('previous')">← Précédent</button>
+        <span class="page-indicator">Page <span id="current-page">1</span> / <span id="total-pages">30</span></span>
+        <button class="btn-next" onclick="$('#flipbook').turn('next')">Suivant →</button>
+        <button class="btn-fullscreen" onclick="toggleFullscreen()">⛶ Plein écran</button>
+    </div>
+
+    <p class="info">💡 Utilisez les flèches ← → du clavier ou cliquez sur les coins des pages</p>
+
+    <script>
+        $(document).ready(function() {
+            var totalPages = 30;
+
+            $('#flipbook').turn({
+                width: 700,
+                height: 495,
+                autoCenter: true,
+                display: 'single',
+                acceleration: false,
+                gradients: true,
+                elevation: 50,
+                corners: 'all',
+                when: {
+                    turned: function(event, page, view) {
+                        $('#current-page').text(page);
+                        // Update progress bar
+                        var progress = (page / totalPages) * 100;
+                        $('#progress-bar').css('width', progress + '%');
+                    }
+                }
+            });
+
+            // Keyboard navigation
+            $(document).keydown(function(e) {
+                if (e.keyCode == 37) {
+                    $('#flipbook').turn('previous');
+                } else if (e.keyCode == 39) {
+                    $('#flipbook').turn('next');
+                } else if (e.keyCode == 27) {
+                    // Escape exits fullscreen
+                    $('body').removeClass('fullscreen-mode');
+                }
+            });
+
+            // Click on left/right sides of the book
+            $('#flipbook').on('click', function(e) {
+                var offset = $(this).offset();
+                var x = e.pageX - offset.left;
+                var width = $(this).width();
+
+                if (x < width * 0.3) {
+                    $(this).turn('previous');
+                } else if (x > width * 0.7) {
+                    $(this).turn('next');
+                }
+            });
+        });
+
+        function toggleFullscreen() {
+            $('body').toggleClass('fullscreen-mode');
+            setTimeout(function() {
+                $('#flipbook').turn('resize');
+            }, 100);
+        }
+    </script>
+</body>
+</html>
